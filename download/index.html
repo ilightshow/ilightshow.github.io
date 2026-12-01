@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="en" class="astro-rzcj5pwa"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Download iLightShow</title><style>html{color-scheme:light dark;font-family:system-ui,sans-serif}main:where(.astro-rzcj5pwa){max-width:32rem;margin:4rem auto;padding:0 1rem}li:where(.astro-rzcj5pwa)+li:where(.astro-rzcj5pwa){margin-top:.75rem}
 </style><script type="module" src="/assets/page.7qqag-5g.js"></script></head> <body class="astro-rzcj5pwa"> <main class="astro-rzcj5pwa"> <h1 class="astro-rzcj5pwa">Download iLightShow</h1> <ul class="astro-rzcj5pwa"> <li class="astro-rzcj5pwa"><a id="app-store" href="https://apps.apple.com/app/apple-store/id1247273887" class="astro-rzcj5pwa">App Store</a></li> <li class="astro-rzcj5pwa"><a id="google-play" href="https://play.google.com/store/apps/details?id=com.nanjoran.ilightshow" class="astro-rzcj5pwa">Google Play</a></li> <li class="astro-rzcj5pwa"><a id="homepage" href="/" class="astro-rzcj5pwa">iLightShow homepage</a></li> </ul> </main> <script>
-      const { location, navigator } = window;
-      const params = new URLSearchParams(location.search);
+      const params = new URLSearchParams(window.location.search);
       const source = params.get('source')?.trim();
       const campaign = params.get('c')?.trim();
 
@@ -9,7 +8,7 @@
       if (!utmSource && document.referrer) {
         const referrer = new URL(document.referrer);
         const referrerHost = referrer.hostname.replace(/^www\./, '');
-        const siteHost = location.hostname.replace(/^www\./, '');
+        const siteHost = window.location.hostname.replace(/^www\./, '');
         if (/^https?:$/.test(referrer.protocol) && referrerHost !== siteHost) {
           utmSource = referrer.hostname;
         }
@@ -35,13 +34,13 @@
         link.href = url.href;
       }
 
-      const { userAgent, maxTouchPoints } = navigator;
-      const isAndroid = /Android/i.test(userAgent) || navigator.userAgentData?.platform === 'Android';
+      const { userAgent, maxTouchPoints, userAgentData } = window.navigator;
+      const isAndroid = /Android/i.test(userAgent) || userAgentData?.platform === 'Android';
       // iPadOS can report a Mac user agent in desktop browsing mode.
       const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1);
 
       let destination = homepage;
       if (isAndroid) destination = googlePlay;
       else if (isAppleMobile) destination = appStore;
-      location.replace(destination.href);
+      window.location.replace(destination.href);
     </script> </body> </html> 
