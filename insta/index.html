@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en" class="astro-qkwmpxkk"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Download iLightShow</title><style>html{color-scheme:light dark;font-family:system-ui,sans-serif}main:where(.astro-qkwmpxkk){max-width:32rem;margin:4rem auto;padding:0 1rem}li:where(.astro-qkwmpxkk)+li:where(.astro-qkwmpxkk){margin-top:.75rem}
+</style><script type="module" src="/assets/page.7qqag-5g.js"></script></head> <body class="astro-qkwmpxkk"> <main id="download-links" data-fixed-destinations class="astro-qkwmpxkk"> <h1 class="astro-qkwmpxkk">Download iLightShow</h1> <ul class="astro-qkwmpxkk"> <li class="astro-qkwmpxkk"><a id="app-store" href="https://apps.apple.com/app/apple-store/id1247273887?pt=117926724&ct=insta&mt=8" class="astro-qkwmpxkk">App Store</a></li> <li class="astro-qkwmpxkk"><a id="google-play" href="https://play.google.com/store/apps/details?id=com.nanjoran.ilightshow&utm_source=instagram&utm_medium=social&utm_campaign=instagram_bio" class="astro-qkwmpxkk">Google Play</a></li> <li class="astro-qkwmpxkk"><a id="homepage" href="/?utm_source=instagram&#38;utm_medium=social&#38;utm_campaign=instagram_bio" class="astro-qkwmpxkk">iLightShow homepage</a></li> </ul> </main> <script>
+      const appStore = document.getElementById('app-store');
+      const googlePlay = document.getElementById('google-play');
+      const homepage = document.getElementById('homepage');
+      const links = document.getElementById('download-links');
+
+      if (!links.hasAttribute('data-fixed-destinations')) {
+        const params = new URLSearchParams(window.location.search);
+        const source = params.get('source')?.trim();
+        const campaign = params.get('c')?.trim();
+
+        let utmSource = source;
+        if (!utmSource && document.referrer) {
+          const referrer = new URL(document.referrer);
+          const referrerHost = referrer.hostname.replace(/^www\./, '');
+          const siteHost = window.location.hostname.replace(/^www\./, '');
+          if (/^https?:$/.test(referrer.protocol) && referrerHost !== siteHost) {
+            utmSource = referrer.hostname;
+          }
+        }
+
+        const appleCampaign = campaign || source;
+        if (appleCampaign) {
+          const url = new URL(appStore.href);
+          url.searchParams.set('pt', '117926724');
+          url.searchParams.set('ct', appleCampaign);
+          url.searchParams.set('mt', '8');
+          appStore.href = url.href;
+        }
+
+        for (const link of [googlePlay, homepage]) {
+          const url = new URL(link.href);
+          if (utmSource) url.searchParams.set('utm_source', utmSource);
+          if (campaign) url.searchParams.set('utm_campaign', campaign);
+          link.href = url.href;
+        }
+      }
+
+      const { userAgent, maxTouchPoints, userAgentData } = window.navigator;
+      const isAndroid = /Android/i.test(userAgent) || userAgentData?.platform === 'Android';
+      // iPadOS can report a Mac user agent in desktop browsing mode.
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1);
+
+      let destination = homepage;
+      if (isAndroid) destination = googlePlay;
+      else if (isAppleMobile) destination = appStore;
+      window.location.replace(destination.href);
+    </script> </body> </html> 
